@@ -8,8 +8,11 @@ ARG \
 
 LABEL \
   io.hass.version=${BUILD_VERSION} \
-  io.hass.type="addon" \
-  io.hass.arch="${BUILD_ARCH}"
+  io.hass.type="app" \
+  io.hass.arch="${BUILD_ARCH}" \
+  org.opencontainers.image.title="Vector" \
+  org.opencontainers.image.description="Vector log shipper for Home Assistant OS" \
+  org.opencontainers.image.source="https://github.com/twiebe/hassos-addons-vector"
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
