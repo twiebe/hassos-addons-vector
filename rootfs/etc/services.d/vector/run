@@ -1,4 +1,4 @@
-#!/usr/bin/with-contenv bashio
+#!/command/with-contenv bashio
 
 if bashio::config.true 'debug_mode'; then
     export VECTOR_LOG="debug"
