@@ -44,7 +44,7 @@ release: ## Wait for a green e2e run on dev, fast-forward main to dev, tag VERSI
 	git tag -a $(VERSION) --cleanup=verbatim -F $(NOTES)
 	git push origin main $(VERSION)
 	scripts/wait-build.sh build.yml $$(git rev-parse HEAD)
-	gh release create $(VERSION) --verify-tag --title $(VERSION) --notes-from-tag
+	gh release create $(VERSION) --verify-tag --title $(VERSION) --notes-file $(NOTES)
 	git switch dev
 	@echo
 	@echo "Next: in hassos-addons run 'make release VERSION=$(VERSION)'"
