@@ -37,7 +37,7 @@ addon_install() {
     local dst
     dst="$(addon_local_dir)/vector"
     mkdir -p "$dst" "${E2E_DATA}/e2e"
-    cp -R "$REPO_DIR/Dockerfile" "$REPO_DIR/build.yaml" "$REPO_DIR/rootfs" "$dst/"
+    cp -R "$REPO_DIR/Dockerfile" "$REPO_DIR/rootfs" "$dst/"
     _addon_metadata "$dst"
 
     ha store reload >/dev/null || die "store reload failed"

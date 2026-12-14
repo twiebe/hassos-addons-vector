@@ -21,17 +21,6 @@
       "extractVersionTemplate": "^v(?<version>.*)$"
     },
     {
-      "description": "hassio-addons base image versions in build.yaml",
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/^build\\.yaml$/"
-      ],
-      "matchStrings": [
-        "(?<depName>ghcr\\.io/hassio-addons/[^:]+):(?<currentValue>[\\d.]+)"
-      ],
-      "datasourceTemplate": "docker"
-    },
-    {
       "description": "Container images used by the e2e tests",
       "customType": "regex",
       "managerFilePatterns": [
@@ -41,15 +30,6 @@
         "(?<depName>docker\\.io/[a-z0-9._/-]+):(?<currentValue>[A-Za-z0-9._-]+)"
       ],
       "datasourceTemplate": "docker"
-    }
-  ],
-  "packageRules": [
-    {
-      "description": "Group all arch variants of the same base image into one PR",
-      "groupName": "hassio-addons base image",
-      "matchPackageNames": [
-        "/ghcr.io/hassio-addons//"
-      ]
     }
   ]
 }

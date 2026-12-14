@@ -1,4 +1,4 @@
-#!/usr/bin/env bashio
+#!/command/with-contenv bashio
 
 CONFIG_FILE="/etc/vector/vector.yaml"
 TEMPLATE_FILE="/etc/vector/vector.yaml.gtpl"

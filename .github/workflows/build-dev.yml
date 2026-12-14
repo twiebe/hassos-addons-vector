@@ -33,10 +33,6 @@ jobs:
         id: tag
         run: echo "tag=dev-${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
 
-      - name: Read base image from build.yaml
-        id: base
-        run: echo "image=$(yq '.build_from.${{ matrix.arch }}' build.yaml)" >> $GITHUB_OUTPUT
-
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
@@ -60,7 +56,6 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/hassos-addons-vector-${{ matrix.arch }}:dev
             ghcr.io/${{ github.repository_owner }}/hassos-addons-vector-${{ matrix.arch }}:${{ steps.tag.outputs.tag }}
           build-args: |
-            BUILD_FROM=${{ steps.base.outputs.image }}
             BUILD_ARCH=${{ matrix.arch }}
             BUILD_VERSION=${{ steps.tag.outputs.tag }}
 
