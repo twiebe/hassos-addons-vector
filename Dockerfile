@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.7.1
 FROM ${BUILD_FROM}
 
 ARG \
